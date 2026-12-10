@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10th Chemistry MCQs Quiz Portal</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --accent: #0ea5e9;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --success-bg: #dcfce7;
+      --success-border: #16a34a;
+      --success-text: #14532d;
+      --error-bg: #fee2e2;
+      --error-border: #dc2626;
+      --error-text: #7f1d1d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 12px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 20px 18px;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(15, 76, 129, 0.18);
+      margin-bottom: 14px;
+    }
+
+    header h1 {
+      font-size: 1.45rem;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 0.92rem;
+      opacity: 0.92;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .shuffle-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .badge {
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .badge.timer {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-accent {
+      background: #0284c7;
+      color: #fff;
+    }
+
+    .btn-accent:hover {
+      background: #0369a1;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-success {
+      background: #15803d;
+      color: #fff;
+    }
+
+    .btn-success:hover {
+      background: #166534;
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .q-text {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      word-break: break-word;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.94rem;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .option-label:hover {
+      background: #f8fafc;
+      border-color: var(--accent);
+    }
+
+    .option-label input[type="radio"] {
+      margin-top: 3px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .option-label.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+      font-weight: 600;
+    }
+
+    .option-label.wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .answer-note {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      display: none;
+    }
+
+    .answer-note.visible {
+      display: block;
+    }
+
+    #resultBox {
+      display: none;
+      background: #ffffff;
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(15, 76, 129, 0.12);
+    }
+
+    #resultBox.visible {
+      display: block;
+    }
+
+    .score-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .score-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .score-card .num {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .score-card .lbl {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .bottom-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin: 20px 0 36px;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .question-card, .panel, #resultBox {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Class 10th Chemistry — Interactive MCQs Test</h1>
+      <p>Smart Randomized Quiz (Max 20 Questions per Session • Question Bank: 96 MCQs)</p>
+    </header>
+
+    <section class="panel no-print">
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="studentName">Student Name</label>
+          <input type="text" id="studentName" placeholder="Enter student name" />
+        </div>
+        <div class="form-group">
+          <label for="rollNo">Roll No / Class &amp; Section</label>
+          <input type="text" id="rollNo" placeholder="e.g. 10th A / Roll # 12" />
+        </div>
+        <div class="form-group">
+          <label for="sectionFilter">Topic / Question Pool</label>
+          <select id="sectionFilter">
+            <option value="all">All Topics (Pool: 96 MCQs)</option>
+            <option value="set1">Set 1: States, Matter &amp; Kinetics (Pool: 31)</option>
+            <option value="set2">Set 2: Acids, Bases, Salts &amp; Ind. Chem (Pool: 19)</option>
+            <option value="set3">Set 3: Organic Chem, Hydrocarbons &amp; Alcohols (Pool: 24)</option>
+            <option value="set4">Set 4: Carboxylic Acids, Biochem &amp; Polymers (Pool: 22)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="questionLimit">Questions per Test (Max 20)</label>
+          <select id="questionLimit">
+            <option value="20" selected>20 Questions (Maximum)</option>
+            <option value="15">15 Questions</option>
+            <option value="10">10 Questions</option>
+            <option value="5">5 Questions</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="shuffle-controls">
+        <label class="checkbox-label">
+          <input type="checkbox" id="shuffleQCheck" checked />
+          Shuffle Questions Order
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="shuffleOptCheck" checked />
+          Shuffle Options (a, b, c, d)
+        </label>
+        <button type="button" class="btn btn-accent" id="newQuizBtn">
+          &#8635; New Shuffled Quiz
+        </button>
+      </div>
+
+      <div class="toolbar">
+        <div class="stats-bar">
+          <span class="badge" id="progressBadge">Answered: 0 / 20</span>
+          <span class="badge timer" id="timerBadge">Time: 00:00</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary" id="resetBtn">Clear Answers</button>
+          <button type="button" class="btn btn-success" id="submitTopBtn">Submit Test</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultBox">
+      <h2>Test Result Summary</h2>
+      <p id="studentSummary" style="margin-top:4px; color:var(--muted);"></p>
+      <div class="score-summary">
+        <div class="score-card">
+          <div class="num" id="scoreVal">0/0</div>
+          <div class="lbl">Marks Obtained</div>
+        </div>
+        <div class="score-card">
+          <div class="num" id="percentVal">0%</div>
+          <div class="lbl">Percentage</div>
+        </div>
+        <div class="score-card">
+          <div class="num" id="correctVal">0</div>
+          <div class="lbl">Correct</div>
+        </div>
+        <div class="score-card">
+          <div class="num" id="wrongVal">0</div>
+          <div class="lbl">Wrong / Skipped</div>
+        </div>
+      </div>
+      <div class="no-print" style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+        <button type="button" class="btn btn-accent" id="retryShuffledBtn">New Shuffled Set (20 MCQs)</button>
+      </div>
+    </section>
+
+    <main id="quizContainer"></main>
+
+    <div class="bottom-actions no-print">
+      <button type="button" class="btn btn-success" id="submitBottomBtn" style="padding:12px 26px; font-size:1rem;">
+        Submit &amp; Check Answers
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      // Pages 111-116
+      { id: 1, sec: "set1", page: "P.111", q: "According to kinetic theory, the basic difference between solid, liquid and gas is due to:", opts: ["the difference in the movements of the particles.", "the chemical properties of the particles.", "the size of the particles.", "the shape of the particles."], ans: 0 },
+      { id: 2, sec: "set1", page: "P.111", q: "Upon heating the rate of evaporation:", opts: ["decreases", "increases", "remains the same", "initially decreases and then increases upon further heating"], ans: 1 },
+      { id: 3, sec: "set1", page: "P.111", q: "The inter-particle attractions are the strongest in:", opts: ["Solids", "Liquids", "Plasma", "Gas"], ans: 0 },
+      { id: 4, sec: "set1", page: "P.111", q: "Cooling the vapours of some gases change them directly into solid state. This phenomenon is called:", opts: ["evaporation", "condensation", "sublimation", "deposition"], ans: 3 },
+      { id: 5, sec: "set1", page: "P.111", q: "Physical state in which the particles possess the maximum energy:", opts: ["Solid", "Liquid", "Gaseous", "Vapour"], ans: 2 },
+      { id: 6, sec: "set1", page: "P.111", q: "How does the process of evaporation depend on the force of attraction present among the molecules of a liquid?", opts: ["It decreases with the increasing strength of attraction.", "It increases with the increasing strength of attraction.", "It is independent of the strength of the force of attraction.", "It first increases and then decreases with the increasing strength of the attraction."], ans: 0 },
+      { id: 7, sec: "set1", page: "P.111", q: "Which gas will diffuse at the fastest rate?", opts: ["HCl", "SO₂", "H₂S", "CO₂"], ans: 2 },
+      { id: 8, sec: "set1", page: "P.111", q: "The phase changes A and B in Gas → Liquid → Solid are:", opts: ["Melting, evaporating", "Condensation, melting", "Condensation, freezing", "Boiling, freezing"], ans: 2 },
+      { id: 9, sec: "set1", page: "P.111", q: "A student noticed frost falling on the ground at 6.30 am and disappearing by 8.30 am. Which phase change was responsible for changing the frost into water vapours?", opts: ["Melting", "Evaporation", "Sublimation", "Deposition"], ans: 2 },
+
+      { id: 10, sec: "set1", page: "P.112", q: "Volume occupied by 15 moles of ammonia gas at RTP:", opts: ["224 dm³", "160 dm³", "360 dm³", "265 dm³"], ans: 2 },
+      { id: 11, sec: "set1", page: "P.112", q: "How many moles of natural gas CH₄ will be present in a cylinder if its volume is 18 dm³ at RTP?", opts: ["0.75 mol", "0.67 mol", "0.85 mol", "0.56 mol"], ans: 0 },
+      { id: 12, sec: "set1", page: "P.112", q: "What will the molar concentration of potassium hydroxide solution if 2.0 g of it are dissolved in 100 cm³ of solution?", opts: ["0.36 mol/dm³", "0.53 mol/dm³", "0.70 mol/dm³", "0.45 mol/dm³"], ans: 0 },
+      { id: 13, sec: "set1", page: "P.112", q: "What will be the mass of NaCl needed to make up 15 dm³ of its solution with a concentration of 0.7 g/dm³?", opts: ["21.0 g", "10.5 g", "31.5 g", "5.4 g"], ans: 1 },
+      { id: 14, sec: "set1", page: "P.112", q: "Find out the concentration of H₂SO₄ in mol/dm³ if its 10 cm³ react with 20 cm³ of NaOH solution having concentration 0.1 mol/dm³:", opts: ["0.01 mol/dm³", "0.001 mol/dm³", "0.1 mol/dm³", "0.15 mol/dm³"], ans: 2 },
+      { id: 15, sec: "set1", page: "P.112", q: "If the molar mass of a compound is 178 g/mol and its empirical formula is C₃H₅O₃, what is its molecular formula?", opts: ["C₃H₅O₃", "C₆H₁₀O₆", "C₉H₁₅O₉", "C₈H₁₀O₈"], ans: 1 },
+      { id: 16, sec: "set1", page: "P.112", q: "When natural gas burns in air, which component is the limiting reactant?", opts: ["Both components", "Neither component is a limiting reactant", "Air", "Natural gas"], ans: 3 },
+      { id: 17, sec: "set1", page: "P.112", q: "If the actual yield of a compound is 0.198 g while the theoretical yield is 0.217 g, what will be the percentage yield?", opts: ["50%", "91.2%", "80%", "90%"], ans: 1 },
+
+      { id: 18, sec: "set1", page: "P.113", q: "The oxidation number of Mn in K₂MnO₄:", opts: ["+7", "+5", "+6", "-6"], ans: 2 },
+      { id: 19, sec: "set1", page: "P.113", q: "Which element in the following reaction is being reduced? 4HBr(aq) + MnO₂(s) → MnBr₂(aq) + Br₂(l) + 2H₂O(l)", opts: ["Br", "Mn", "H", "Both Mn and H"], ans: 1 },
+      { id: 20, sec: "set1", page: "P.113", q: "During electrolysis of dilute solution of H₂SO₄ using Pt electrodes, which process takes place at the cathode?", opts: ["Reduction", "Neither oxidation nor reduction", "Oxidation", "First oxidation and then reduction"], ans: 0 },
+      { id: 21, sec: "set1", page: "P.113-114", q: "Which product you will get at the anode when an aqueous solution of CuSO₄ is electrolyzed using copper electrodes?", opts: ["Cu", "O₂", "H₂", "No product, instead copper metal will go into the solution as Cu²⁺"], ans: 3 },
+      { id: 22, sec: "set1", page: "P.114", q: "Which of the following statements is NOT correct about Zn-Cu electrochemical cell?", opts: ["Anode is negatively charged", "Reduction occurs at anode", "Cathode is positively charged", "Reduction occurs at cathode"], ans: 1 },
+      { id: 23, sec: "set1", page: "P.114", q: "Which product will be obtained at the anode when a concentrated solution of NaCl will be electrolyzed?", opts: ["Cl₂", "O₂", "More O₂ and less Cl₂", "More Cl₂ and less O₂"], ans: 0 },
+      { id: 24, sec: "set1", page: "P.114", q: "When a dilute aqueous solution of ZnCl₂ is electrolyzed which product you will get at the cathode?", opts: ["H₂", "Zn", "O₂", "Zn and O₂"], ans: 0 },
+      { id: 25, sec: "set1", page: "P.114", q: "What is produced at the cathode in hydrogen-oxygen fuel cell?", opts: ["H⁺", "O²⁻", "H₂O", "OH⁻"], ans: 3 },
+      { id: 26, sec: "set1", page: "P.114", q: "Which of the following metals is highest in the electrochemical series?", opts: ["Tin", "Iron", "Magnesium", "Zinc"], ans: 2 },
+
+      { id: 27, sec: "set1", page: "P.115", q: "The number of collisions per unit volume of the reaction mixture is called:", opts: ["Collision energy", "Activation energy", "Collision frequency", "Collision force"], ans: 2 },
+      { id: 28, sec: "set1", page: "P.115", q: "If the reactants possess an energy higher than the activation energy, then the reaction will be:", opts: ["Slow", "Fast", "Not affected", "Instantaneous"], ans: 1 },
+      { id: 29, sec: "set1", page: "P.116", q: "Which of the following explains the increase in rate of reaction in the presence of a catalyst?", opts: ["Catalyst provides extra energy to the reactant molecules", "Catalyst provides an alternative pathway which lowers the activation energy.", "Catalyst increases the collision frequency.", "Catalyst decreases the collision frequency."], ans: 1 },
+      { id: 30, sec: "set1", page: "P.116", q: "Which of the following statements is correct?", opts: ["Collisions with energy equal to or greater than the activation energy lead to reaction.", "Collision frequency is not related to the reaction rate.", "All collisions lead to a reaction.", "Collisions with energy less than the activation energy lead to the reaction."], ans: 0 },
+      { id: 31, sec: "set1", page: "P.116", q: "When a reaction proceeds ahead, how the concentrations of reactants and products change?", opts: ["Concentration of reactants increases and that of the products decreases.", "Concentration of reactants decreases and that of the products increases.", "Concentration of both reactants and products decreases.", "Concentration of both reactants and products increases."], ans: 1 },
+
+      // Pages 117-121
+      { id: 32, sec: "set2", page: "P.117", q: "Which base is not soluble in water?", opts: ["KOH", "Mg(OH)₂", "NaOH", "Ca(OH)₂"], ans: 1 },
+      { id: 33, sec: "set2", page: "P.117", q: "The shape of the crystal of NaCl is:", opts: ["Cubic", "Hexagonal", "Rhombic", "Trigonal"], ans: 0 },
+      { id: 34, sec: "set2", page: "P.117", q: "Which salts are always soluble in water?", opts: ["Chlorides", "Sulphates", "Nitrates", "Carbonates"], ans: 2 },
+      { id: 35, sec: "set2", page: "P.117", q: "Which salt will be formed when marble pieces react with dilute nitric acid?", opts: ["Sodium nitrate", "Calcium nitrate", "Potassium nitrate", "Magnesium nitrate"], ans: 1 },
+      { id: 36, sec: "set2", page: "P.117", q: "Water insoluble salt is:", opts: ["Calcium sulphate", "Sodium sulphate", "Potassium sulphate", "Magnesium sulphate"], ans: 0 },
+
+      { id: 37, sec: "set2", page: "P.118", q: "The reason for maintaining higher temperature for the production of ammonia is:", opts: ["activation energy of the reaction is very high.", "activation energy of the reaction is very low.", "nitrogen and hydrogen are both gases.", "at low temperature nitrogen and hydrogen change into liquids."], ans: 0 },
+      { id: 38, sec: "set2", page: "P.118", q: "The contact process used for the industrial production of H₂SO₄ is sensitive to the impurities present in SO₂ and O₂ because the impurities:", opts: ["affect the capability of the catalyst", "affect the purity of H₂SO₄", "do not let SO₂ to react with oxygen", "decrease the rate of reaction appreciably"], ans: 0 },
+      { id: 39, sec: "set2", page: "P.118", q: "Which of the following oxides is neutral in character?", opts: ["Al₂O₃", "SO₂", "CO₂", "NO"], ans: 3 },
+      { id: 40, sec: "set2", page: "P.118", q: "Sodium is considered more reactive than magnesium because:", opts: ["It is more electropositive than magnesium", "It reacts with water slowly.", "It is present in second group", "It is less metallic"], ans: 0 },
+      { id: 41, sec: "set2", page: "P.119", q: "Secondary pollutants present in the atmosphere are:", opts: ["Oxides of nitrogen", "Oxides of Sulphur", "Ozone and PAN", "Oxides of Carbon"], ans: 2 },
+      { id: 42, sec: "set2", page: "P.119", q: "SO₃ is absorbed in H₂SO₄ rather than H₂O during the production of sulphuric acid because:", opts: ["SO₃ does not react with H₂O", "reaction of SO₃ with H₂O is highly exothermic producing mist of H₂SO₄ which is difficult to condense.", "It gives better yield of H₂SO₄", "reaction of SO₃ with H₂O can cause explosion."], ans: 1 },
+      { id: 43, sec: "set2", page: "P.119", q: "Oxides formed when oxygen reacts with metals:", opts: ["Acidic", "Basic", "Both basic and amphoteric", "Neutral"], ans: 2 },
+      { id: 44, sec: "set2", page: "P.119", q: "Major components of acid rain are:", opts: ["H₂SO₄ and HNO₃", "H₂SO₃ and HNO₂", "H₂SO₄ and HCl", "Acetic Acid and HNO₃"], ans: 0 },
+
+      { id: 45, sec: "set2", page: "P.120", q: "The pH of distilled water is:", opts: ["6.5", "8.5", "7.0", "7.5"], ans: 2 },
+      { id: 46, sec: "set2", page: "P.120", q: "The unpleasant odours in water can be removed by:", opts: ["adding chlorine", "treating it with activated charcoal", "sedimentation", "filtration"], ans: 1 },
+      { id: 47, sec: "set2", page: "P.121", q: "The source of harmful microbes in natural water:", opts: ["human and animal wastes", "fertilizers used for crops", "industrial waste-water", "microbes in rocks"], ans: 0 },
+      { id: 48, sec: "set2", page: "P.121", q: "Which gases are dissolved in natural water from the atmosphere through diffusion?", opts: ["O₂ and CO₂", "N₂ and CO₂", "O₂ and N₂", "O₂, N₂ and CO₂"], ans: 3 },
+      { id: 49, sec: "set2", page: "P.121", q: "The fertilizer harmful to paddy rice is:", opts: ["Super phosphate", "Ammonium nitrate", "Urea", "Potassium sulphate"], ans: 1 },
+      { id: 50, sec: "set2", page: "P.121", q: "Fertilizers which increase the resistance of plants towards diseases and make plants strong by healthy root development are:", opts: ["Nitrogenous fertilizers", "Phosphate fertilizers", "Potassium fertilizers", "Magnesium fertilizers"], ans: 2 },
+
+      // Pages 122-127
+      { id: 51, sec: "set3", page: "P.122", q: "Choose the correct IUPAC name for the compound CH₂=CH–CH₂–CH₃:", opts: ["But-3-ene", "But-1-ene", "But-2-ene", "Butene"], ans: 1 },
+      { id: 52, sec: "set3", page: "P.122", q: "Select a branched chain compound:", opts: ["CH₂=CH–CH₂–CH₃", "CH₂=C(CH₃)–CH₂–CH₃", "CH₃–CH=CH–CH₃", "CH₃–CH=CH–CH₂–CH₃"], ans: 1 },
+      { id: 53, sec: "set3", page: "P.122", q: "Which is the displayed formula of ethanol?", opts: ["C₂H₅OH", "CH₃–CH₂–OH", "H–C(H₂)–C(H₂)–OH", "H–C(H₂)–C(H₂)–O–H"], ans: 3 },
+      { id: 54, sec: "set3", page: "P.122", q: "Identify the aldehyde functional group among the following:", opts: ["–COOH", "–OH", "–C(=O)–", "–C(=O)H"], ans: 3 },
+      { id: 55, sec: "set3", page: "P.123", q: "Select the general formula of alkyne family:", opts: ["CₙH₂ₙ₊₁", "CₙH₂ₙ", "CₙH₂ₙ₋₂", "CₙH₂ₙ₋₁"], ans: 2 },
+      { id: 56, sec: "set3", page: "P.123", q: "How many structural isomers will be there for a saturated hydrocarbon having five carbon atoms?", opts: ["2", "3", "4", "5"], ans: 1 },
+      { id: 57, sec: "set3", page: "P.123", q: "Which ester among the following will be called ethyl propanoate?", opts: ["CH₃COOCH₃", "CH₃CH₂COOCH₂CH₃", "CH₃COOC₂H₅", "CH₃CH₂COOCH₃"], ans: 1 },
+      { id: 58, sec: "set3", page: "P.123", q: "Which functional group is present in alkenes?", opts: ["No functional group", "Carbon-carbon triple bond", "Carbon-carbon double bond", "Carbon-carbon single bond"], ans: 2 },
+
+      { id: 59, sec: "set3", page: "P.124", q: "Which of the following compounds is expected to give addition reaction?", opts: ["CH₃–CH₃", "CH₂=CH₂", "CH₄", "CH₃–CH₂–CH₃"], ans: 1 },
+      { id: 60, sec: "set3", page: "P.124", q: "Which of the followings is not used as a fuel?", opts: ["LPG", "CNG", "Diesel", "Asphalt"], ans: 3 },
+      { id: 61, sec: "set3", page: "P.124", q: "Indicate the type of the following reaction: CH₄ + 2O₂ → CO₂ + 2H₂O", opts: ["Substitution", "Oxidation", "Reduction", "Addition"], ans: 1 },
+      { id: 62, sec: "set3", page: "P.124", q: "Which species acts as a reducing agent in the reaction between ethene and KMnO₄?", opts: ["H₂O", "CH₂=CH₂", "KMnO₄", "NaOH"], ans: 1 },
+      { id: 63, sec: "set3", page: "P.124", q: "The product which will be formed when propene reacts with bromine molecule:", opts: ["1,2-Dibromopropane", "1,1-Dibromopropane", "2,3-Dibromopropane", "1,3-Dibromopropane"], ans: 0 },
+      { id: 64, sec: "set3", page: "P.124", q: "Select the name of the petroleum fraction which generates electricity in power plants:", opts: ["Bitumen", "Lubricating oil", "Kerosene oil", "Fuel oil"], ans: 3 },
+      { id: 65, sec: "set3", page: "P.124", q: "The molecule eliminated in the following reaction is: CH₃–CH₂–Br + KOH (ethanolic) → CH₂=CH₂ + KBr + H₂O", opts: ["Br₂", "H₂", "KBr", "H₂O"], ans: 2 },
+      { id: 66, sec: "set3", page: "P.124", q: "Fractional distillation of petroleum is based on:", opts: ["Viscosity", "Boiling point range", "Flammability", "Melting point range"], ans: 1 },
+
+      { id: 67, sec: "set3", page: "P.126", q: "Which conditions are considered best for the fermentation of glucose?", opts: ["35°C, fresh yeast, absence of oxygen", "45°C, fresh yeast", "45°C, absence of oxygen", "35°C, fresh yeast, presence of oxygen"], ans: 0 },
+      { id: 68, sec: "set3", page: "P.126", q: "Which catalyst other than H₃PO₄ can also be used for hydration of alkenes?", opts: ["NaOH", "H₂SO₄", "CH₃COOH", "Ni"], ans: 1 },
+      { id: 69, sec: "set3", page: "P.126", q: "Alcohol which has the maximum heat of combustion is:", opts: ["CH₃CH₂CH₂OH", "CH₃CH₂OH", "CH₃OH", "CH₃CH₂CH₂CH₂OH"], ans: 3 },
+      { id: 70, sec: "set3", page: "P.126", q: "The most environment friendly fuel is:", opts: ["coal", "kerosene oil", "ethanol", "wood"], ans: 2 },
+      { id: 71, sec: "set3", page: "P.126", q: "Which property or properties of ethanol make it suitable to be used in cosmetic industry?", opts: ["Easily Flammable", "Highly volatile and deodorizing", "Antipyretic", "Sedative"], ans: 1 },
+      { id: 72, sec: "set3", page: "P.126", q: "Which is the correct name of the following alcohol: CH₃–CH(OH)–CH₂–CH(CH₃)–CH₃", opts: ["2-Methylpentan-4-ol", "4-Methylpentan-2-ol", "Hexan-2-ol", "Hexan-4-ol"], ans: 1 },
+      { id: 73, sec: "set3", page: "P.126", q: "Which property of ethanol makes it suitable for cleaning wounds?", opts: ["Good solvent", "Volatility", "Antiseptic", "Deodorizing"], ans: 2 },
+      { id: 74, sec: "set3", page: "P.127", q: "Which alcohol is added in petrol to improve combustion and serves as a feedstock to prepare vinegar and many organic compounds?", opts: ["Propanol", "Propan-2-ol", "Ethanol", "Methanol"], ans: 2 },
+
+      // Pages 128-131
+      { id: 75, sec: "set4", page: "P.128", q: "Identify the ester functional group:", opts: ["–COOR", "–COOH", ">C=O", "–CH₂–OH"], ans: 0 },
+      { id: 76, sec: "set4", page: "P.128", q: "During the oxidation of ethanol by acidified KMnO₄, which element is reduced?", opts: ["K", "O", "Mn", "H"], ans: 2 },
+      { id: 77, sec: "set4", page: "P.128", q: "Fermentation of foodstuff in the presence of acetic acid bacteria needs a sufficient supply of oxygen. What is the role of oxygen in this process?", opts: ["It enhances the reactivity of bacteria", "It oxidizes ethanol which is formed during the reaction", "It inhibits the destruction of bacteria", "It inhibits the oxidation of acetic acid"], ans: 1 },
+      { id: 78, sec: "set4", page: "P.128", q: "Which organic acid is used as a component of food?", opts: ["Formic acid", "Oxalic acid", "Propanoic acid", "Acetic acid"], ans: 3 },
+      { id: 79, sec: "set4", page: "P.128", q: "Which of the following acids is present in apples?", opts: ["Citric acid", "Tartaric acid", "Acetic acid", "Malic acid"], ans: 3 },
+      { id: 80, sec: "set4", page: "P.128", q: "Which substances will react to produce CH₃CH₂CH₂COOC₂H₅?", opts: ["CH₃CH₂CH₂COOH and CH₃OH", "CH₃CH₂COOH and CH₃CH₂OH", "CH₃CH₂CH₂COOH and CH₃CH₂OH", "CH₃CH₂CH₂CH₂COOH and CH₃OH"], ans: 2 },
+      { id: 81, sec: "set4", page: "P.129", q: "What is the formula of ester formed by the reaction of methanol with propanoic acid?", opts: ["CH₃COOCH₂CH₃", "CH₃CH₂COCH₃", "CH₃CH₂COOCH₃", "CH₃CH₂OCOCH₃"], ans: 2 },
+      { id: 82, sec: "set4", page: "P.129", q: "Which polymer is made by reacting a diol and a dicarboxylic acid?", opts: ["Polyethene", "Polyester", "Polystyrene", "Polyamide"], ans: 1 },
+      { id: 83, sec: "set4", page: "P.129", q: "Which compound is used as a synthetic fiber?", opts: ["Methyl acetate", "Polyester", "Resin", "n-Amyl acetate"], ans: 1 },
+
+      { id: 84, sec: "set4", page: "P.130", q: "Functional groups present in fructose are:", opts: ["Hydroxyl and aldehyde", "Hydroxyl and Ketone", "Hydroxyl and ester", "Hydroxyl and amide"], ans: 1 },
+      { id: 85, sec: "set4", page: "P.130", q: "Which functional group is present in a fat?", opts: ["Carboxyl group", "Ester group", "Carbonyl group", "Hydroxyl group"], ans: 1 },
+      { id: 86, sec: "set4", page: "P.130", q: "Which function is not performed by proteins in our body?", opts: ["They serve as chemical messengers.", "They serve as storage of energy-rich fuel.", "They store genetic information.", "They serve as catalysts for biochemical reactions."], ans: 2 },
+      { id: 87, sec: "set4", page: "P.130", q: "Which functional groups react to produce a peptide linkage in proteins?", opts: ["Carboxyl group and hydroxyl group", "Carboxyl group and amino group", "Hydroxyl group and amino group", "Ester group and amino group"], ans: 1 },
+      { id: 88, sec: "set4", page: "P.130", q: "The test performed to detect cancer in early stages is:", opts: ["Genetic test", "Urine test", "Galleri test", "Electrolyte test"], ans: 2 },
+      { id: 89, sec: "set4", page: "P.130", q: "Fatigue and depression are caused by deficiency of:", opts: ["Vitamin A", "Vitamin C", "Vitamin D", "Vitamin B₁"], ans: 3 },
+
+      { id: 90, sec: "set4", page: "P.131", q: "Which of the following polymer is a synthetic polymer?", opts: ["Starch", "Cellulose", "Animal fat", "Polyester"], ans: 3 },
+      { id: 91, sec: "set4", page: "P.131", q: "Which polymer has an amide linkage?", opts: ["Polyester", "Polyamide", "Polyethene", "Polystyrene"], ans: 1 },
+      { id: 92, sec: "set4", page: "P.131", q: "Identify an ester linkage:", opts: ["R–COO–R", "R–CO–R", "R–COO–NH–R", "R–CO–NH–R"], ans: 0 },
+      { id: 93, sec: "set4", page: "P.131", q: "The structure of the monomer of the polymer [–CH₂–CH(OCOCH₃)–]ₙ is:", opts: ["CH₂=CH₂", "CH₂=CH–CH₃", "CH₂=CH–OCOCH₃", "CH₂=CH–CO–O–CH₃"], ans: 2 },
+      { id: 94, sec: "set4", page: "P.131", q: "Which of the following polymers can be recycled?", opts: ["PET", "Polystyrene", "PVC", "Epoxy"], ans: 0 },
+      { id: 95, sec: "set4", page: "P.131", q: "Which of the following polymers is biodegradable?", opts: ["Polyamide", "Polyester", "Starch", "Polyethene"], ans: 2 },
+      { id: 96, sec: "set4", page: "P.131", q: "Which of the following polymers is obtained by condensation polymerization?", opts: ["Polyvinyl chloride", "Polystyrene", "Polyamide", "PET"], ans: 2 }
+    ];
+
+    const letters = ["(a)", "(b)", "(c)", "(d)"];
+    let activeQuestions = [];
+    let userAnswers = {};
+    let submitted = false;
+    let secondsElapsed = 0;
+
+    const quizContainer = document.getElementById("quizContainer");
+    const sectionFilter = document.getElementById("sectionFilter");
+    const questionLimit = document.getElementById("questionLimit");
+    const shuffleQCheck = document.getElementById("shuffleQCheck");
+    const shuffleOptCheck = document.getElementById("shuffleOptCheck");
+    const progressBadge = document.getElementById("progressBadge");
+    const timerBadge = document.getElementById("timerBadge");
+    const resultBox = document.getElementById("resultBox");
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    setInterval(() => {
+      if (!submitted) {
+        secondsElapsed++;
+        const mins = String(Math.floor(secondsElapsed / 60)).padStart(2, "0");
+        const secs = String(secondsElapsed % 60).padStart(2, "0");
+        timerBadge.textContent = `Time: ${mins}:${secs}`;
+      }
+    }, 1000);
+
+    function buildQuizSession() {
+      const selectedSec = sectionFilter.value;
+      const maxCount = Math.min(20, parseInt(questionLimit.value, 10) || 20);
+      const doShuffleQ = shuffleQCheck.checked;
+      const doShuffleOpt = shuffleOptCheck.checked;
+
+      let pool = selectedSec === "all"
+        ? [...QUESTIONS]
+        : QUESTIONS.filter(q => q.sec === selectedSec);
+
+      if (doShuffleQ) {
+        pool = shuffleArray(pool);
+      }
+
+      pool = pool.slice(0, maxCount);
+
+      activeQuestions = pool.map(item => {
+        const mappedOpts = item.opts.map((text, idx) => ({
+          text,
+          isCorrect: idx === item.ans
+        }));
+
+        const finalOpts = doShuffleOpt ? shuffleArray(mappedOpts) : mappedOpts;
+        const newAnsIndex = finalOpts.findIndex(o => o.isCorrect);
+
+        return {
+          id: item.id,
+          page: item.page,
+          q: item.q,
+          opts: finalOpts.map(o => o.text),
+          ans: newAnsIndex
+        };
+      });
+
+      userAnswers = {};
+      submitted = false;
+      secondsElapsed = 0;
+      timerBadge.textContent = "Time: 00:00";
+      resultBox.classList.remove("visible");
+      renderQuestions();
+    }
+
+    function updateProgress() {
+      const answeredCount = activeQuestions.filter(q => userAnswers[q.id] !== undefined).length;
+      progressBadge.textContent = `Answered: ${answeredCount} / ${activeQuestions.length}`;
+    }
+
+    function renderQuestions() {
+      quizContainer.innerHTML = "";
+
+      activeQuestions.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.id = `q-card-${item.id}`;
+
+        const header = document.createElement("div");
+        header.className = "q-header";
+        header.innerHTML = `<span>Question ${idx + 1} of ${activeQuestions.length} (Bank #${item.id})</span><span>${item.page}</span>`;
+
+        const qText = document.createElement("div");
+        qText.className = "q-text";
+        qText.textContent = `${idx + 1}. ${item.q}`;
+
+        const optsDiv = document.createElement("div");
+        optsDiv.className = "options";
+
+        item.opts.forEach((optText, optIdx) => {
+          const label = document.createElement("label");
+          label.className = "option-label";
+
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = `q_${item.id}`;
+          radio.value = optIdx;
+          radio.disabled = submitted;
+          radio.checked = userAnswers[item.id] === optIdx;
+
+          radio.addEventListener("change", () => {
+            userAnswers[item.id] = optIdx;
+            updateProgress();
+          });
+
+          const span = document.createElement("span");
+          span.textContent = `${letters[optIdx]} ${optText}`;
+
+          if (submitted) {
+            if (optIdx === item.ans) {
+              label.classList.add("correct");
+            } else if (userAnswers[item.id] === optIdx && optIdx !== item.ans) {
+              label.classList.add("wrong");
+            }
+          }
+
+          label.appendChild(radio);
+          label.appendChild(span);
+          optsDiv.appendChild(label);
+        });
+
+        const note = document.createElement("div");
+        note.className = `answer-note ${submitted ? "visible" : ""}`;
+        note.textContent = `Correct Answer: ${letters[item.ans]} ${item.opts[item.ans]}`;
+
+        card.appendChild(header);
+        card.appendChild(qText);
+        card.appendChild(optsDiv);
+        card.appendChild(note);
+        quizContainer.appendChild(card);
+      });
+
+      updateProgress();
+    }
+
+    function submitQuiz() {
+      submitted = true;
+      let correct = 0;
+
+      activeQuestions.forEach(item => {
+        if (userAnswers[item.id] === item.ans) {
+          correct++;
+        }
+      });
+
+      const total = activeQuestions.length;
+      const wrongOrSkipped = total - correct;
+      const percentage = total > 0 ? ((correct / total) * 100).toFixed(1) : "0.0";
+
+      const name = document.getElementById("studentName").value.trim() || "Student";
+      const roll = document.getElementById("rollNo").value.trim();
+      document.getElementById("studentSummary").textContent =
+        `${name}${roll ? " (" + roll + ")" : ""} • ${timerBadge.textContent}`;
+
+      document.getElementById("scoreVal").textContent = `${correct}/${total}`;
+      document.getElementById("percentVal").textContent = `${percentage}%`;
+      document.getElementById("correctVal").textContent = correct;
+      document.getElementById("wrongVal").textContent = wrongOrSkipped;
+
+      resultBox.classList.add("visible");
+      renderQuestions();
+      resultBox.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function clearCurrentAnswers() {
+      userAnswers = {};
+      submitted = false;
+      secondsElapsed = 0;
+      timerBadge.textContent = "Time: 00:00";
+      resultBox.classList.remove("visible");
+      renderQuestions();
+    }
+
+    sectionFilter.addEventListener("change", buildQuizSession);
+    questionLimit.addEventListener("change", buildQuizSession);
+    shuffleQCheck.addEventListener("change", buildQuizSession);
+    shuffleOptCheck.addEventListener("change", buildQuizSession);
+    document.getElementById("newQuizBtn").addEventListener("click", buildQuizSession);
+    document.getElementById("retryShuffledBtn").addEventListener("click", buildQuizSession);
+    document.getElementById("resetBtn").addEventListener("click", clearCurrentAnswers);
+    document.getElementById("submitTopBtn").addEventListener("click", submitQuiz);
+    document.getElementById("submitBottomBtn").addEventListener("click", submitQuiz);
+
+    buildQuizSession();
+  </script>
+</body>
+</html>

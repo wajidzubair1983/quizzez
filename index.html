@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class 10 Quiz – Smart Syllabus (Physics &amp; Mathematics)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css'">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" onerror="this.onerror=null;var x=document.createElement('script');x.src='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js';document.head.appendChild(x)"></script>
+<style>
+/* Put JameelNooriNastaleeq.ttf in the same folder as this file so every student's device gets the font */
+@font-face{font-family:'Jameel Noori Nastaleeq';src:local('Jameel Noori Nastaleeq'),local('JameelNooriNastaleeq'),url('JameelNooriNastaleeq.ttf') format('truetype');font-display:swap}
+:root{--bg1:#eef2ff;--bg2:#fdf2f8;--card:#fff;--tx:#1e2a3b;--mu:#64748b;--bd:#e2e8f0;--ok:#16a34a;--okb:#dcfce7;--no:#dc2626;--nob:#fee2e2;--a:#6366f1;--b:#06b6d4;--s:#4f46e5}
+body.t-math{--a:#f97316;--b:#ec4899;--s:#c2410c}
+@media(prefers-color-scheme:dark){:root{--bg1:#0f172a;--bg2:#1e1b3a;--card:#1e293b;--tx:#e8edf3;--mu:#94a3b8;--bd:#334155;--okb:#14532d;--nob:#5b1a1a;--ok:#4ade80;--no:#f87171}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(135deg,var(--bg1),var(--bg2)) fixed;color:var(--tx);font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif;font-size:20px;line-height:2.3}
+.w{max-width:700px;margin:0 auto;padding:14px}
+.en{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:16px;line-height:1.5}
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:20px;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 12px 30px -12px var(--a);margin-bottom:14px}
+.hero h1{margin:0;font-size:27px;line-height:1.9}.hero .en{opacity:.95}.hero small{opacity:.9}
+.hero,.hero h1,.hero .en,.hero small{text-align:center;font-weight:700}.hero small{display:block}.hero h1{font-size:30px}
+.deco{position:absolute;inset-inline-start:-14px;top:-14px;width:150px;height:150px;opacity:.22;pointer-events:none}
+.c{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 8px 24px -16px rgba(0,0,0,.3)}
+h2{font-size:21px;margin:6px 0 10px}
+.mu{color:var(--mu);font-size:17px}.hide{display:none!important}
+.sc{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;border:0;border-radius:24px;padding:20px;margin-bottom:14px;color:#fff;text-align:center;cursor:pointer;position:relative;overflow:hidden;font:inherit;transition:transform .15s,box-shadow .15s;box-shadow:0 12px 26px -14px rgba(0,0,0,.5)}
+.sc:hover{transform:translateY(-3px) scale(1.01)}.sc:active{transform:scale(.98)}
+.sc.phy{background:#4f46e5}.sc.math{background:#c2410c}
+body.t-gsc{--a:#10b981;--b:#0ea5e9;--s:#047857}.sc.gsc{background:#047857}
+.sc.chemistry{background:#0f766e;text-decoration:none}
+.sc .big{font-size:54px;line-height:1.3}.sc b{font-size:28px;display:block;line-height:1.8;text-align:center}.sc .en{opacity:.95;text-align:center}
+.pill{direction:ltr;unicode-bidi:isolate;display:inline-block;margin-top:8px;background:rgba(255,255,255,.25);border-radius:999px;padding:0 14px;font-size:15px;line-height:30px;font-family:'Poppins',sans-serif}
+.in{width:100%;padding:8px 14px;margin:6px 0;border:2px solid var(--bd);border-radius:14px;background:transparent;color:var(--tx);font:inherit}
+.in:focus{outline:0;border-color:var(--a)}
+.lab{font-weight:700;margin-top:8px}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:8px 0 12px}.chips.two{grid-template-columns:repeat(2,1fr)}
+.chip{border:2px solid var(--bd);border-radius:16px;padding:6px 4px;text-align:center;cursor:pointer;background:var(--card);color:var(--tx);font:inherit;font-size:17px;line-height:1.5;transition:all .15s}
+.chip:hover{border-color:var(--a)}.chip .e{display:block;font-size:26px;line-height:1.4}.chip small{display:block;font-family:'Poppins',sans-serif;font-size:11px;opacity:.75}
+.chip.on{background:var(--s);border-color:var(--s);color:#fff;transform:scale(1.03)}
+.lg .chip{padding:8px}
+.btn{display:block;width:100%;padding:10px;border:0;border-radius:16px;background:var(--s);color:#fff;font:inherit;font-weight:700;cursor:pointer;margin-top:10px;box-shadow:0 8px 18px -10px var(--s)}
+.btn,.btn.en,.chip,.chip.en{text-align:center}
+.btn.g{background:#475569;color:#fff;border:0;box-shadow:none}.btn.ok{background:#15803d}.btn.dg{background:#b91c1c}.btn:disabled{opacity:.4;cursor:not-allowed}
+.qtop{display:flex;align-items:center;gap:12px;position:relative}
+.ico{flex:none;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:30px;line-height:1;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;box-shadow:0 8px 16px -8px var(--a);font-family:'Poppins',serif;font-weight:700}
+.tt{flex:1;line-height:1.5}.tt b{display:block}.tt small{display:block;color:var(--mu);font-family:'Poppins',sans-serif;font-size:13px}
+.sco{background:linear-gradient(135deg,#fde047,#f59e0b);color:#78350f;border-radius:999px;padding:2px 14px;font:700 15px/28px 'Poppins',sans-serif}
+.bar{height:12px;background:var(--bd);border-radius:8px;overflow:hidden;margin:12px 0 4px}.bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--a),var(--b));transition:width .4s}
+.qn{color:var(--mu);font-size:15px}
+.wm{position:absolute;inset-inline-end:8px;bottom:-14px;font-size:130px;line-height:1;opacity:.07;pointer-events:none;font-family:'Poppins',serif;font-weight:700}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:start;border:2px solid var(--bd);border-radius:16px;padding:6px 12px;margin:9px 0;background:var(--card);color:var(--tx);font:inherit;cursor:pointer;transition:transform .12s,border-color .12s;position:relative}
+.opt:hover{transform:translateY(-2px);border-color:var(--a)}
+.bg{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 15px/1 'Poppins',system-ui,sans-serif;background:#6366f1}
+.opt:nth-child(2) .bg{background:#06b6d4}.opt:nth-child(3) .bg{background:#f59e0b}.opt:nth-child(4) .bg{background:#ec4899}
+.ot{flex:1;min-width:0}.opt div,h2 div{text-align:start}
+.opt.ok{border-color:var(--ok);background:var(--okb);animation:pop .35s}.opt.ok::after{content:'✓';font-weight:700;font-size:22px;color:var(--ok)}
+.opt.no{border-color:var(--no);background:var(--nob);animation:shake .35s}.opt.no::after{content:'✗';font-weight:700;font-size:22px;color:var(--no)}
+@keyframes pop{50%{transform:scale(1.03)}}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.katex-mathml{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}
+.mx{unicode-bidi:isolate;direction:ltr;display:inline-block;line-height:1.4}.mx .katex{font-size:1.1em}
+.en{text-align:start}h2 .en{font-size:18px;font-weight:500}
+.in2{display:flex;gap:10px}.in2>*{flex:1}
+.emo{font-size:70px;line-height:1.3;text-align:center}.big{font-size:46px;font-weight:700;text-align:center;margin:0;font-family:'Poppins',sans-serif;line-height:1.3;background:linear-gradient(135deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.msg{text-align:center;font-size:21px}.st{text-align:center;font-size:15px;color:var(--mu);margin:8px 0 0}
+.rv{border-top:1px solid var(--bd);padding:10px 0}.bad{color:var(--no)}.good{color:var(--ok)}
+.cf{position:fixed;top:-40px;font-size:24px;pointer-events:none;animation:fall 2.8s linear forwards;z-index:9}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.bk{margin:0 0 12px}
+.btn:focus-visible,.chip:focus-visible,.sc:focus-visible{outline:3px solid var(--tx);outline-offset:2px}
+.mo{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.65)}
+.mb{width:100%;max-width:420px;max-height:90vh;overflow:auto;background:var(--card);border-radius:20px;padding:20px;text-align:center;box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
+.mb h2{margin:4px 0 8px}.mb p{margin:6px 0}.mb .en{text-align:center}
+
+/* ===== Admin results screen ===== */
+.top{display:flex;justify-content:flex-start;direction:ltr;margin:0 0 10px}
+.mini{border:0;border-radius:999px;padding:2px 16px;background:var(--s);color:#fff;font:600 14px/30px 'Poppins',system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 14px -8px var(--s)}
+.mini.g{background:#475569;box-shadow:none}
+#sR{direction:ltr;text-align:left;font:15px/1.5 'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif}
+#sR h2{font-size:22px;margin:4px 0 12px}
+#sR .bar2{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+#sR .r{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#sR input,#sR select{font:inherit;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:transparent;color:var(--tx)}
+#sR option{color:#000}
+#sR .r button{font:inherit;padding:8px 12px;border:0;border-radius:8px;background:var(--s);color:#fff;cursor:pointer}
+#sR .mu{font-size:14px;line-height:1.5}
+#sR .t{overflow-x:auto}
+#sR table{border-collapse:collapse;width:100%;min-width:560px}
+#sR th,#sR td{padding:7px 8px;border-bottom:1px solid var(--bd);text-align:left}
+#sR th{color:var(--mu);font-weight:600}
+</style>
+</head>
+<body class="t-phy">
+<div class="w">
+
+<div id="s00">
+<div class="top"><button class="mini" id="rb">📊 Results</button></div>
+<div class="hero">
+<div class="en" style="font-size:19px;font-weight:700">Class 10 · Session 2026-27</div>
+<small class="en">Government Ordinance Public High School</small>
+<div class="en" style="font-size:14px;opacity:.95;margin-top:2px">Teacher: Wajid Zubair, SST (Sci)</div>
+</div>
+<div class="mu" style="text-align:center">کسی ایک کا انتخاب کریں &nbsp;·&nbsp; <span class="en">Choose any one</span></div>
+<div class="hm2" style="margin-top:10px">
+<button class="sc phy" id="hq"><div class="big">📝</div><b>کوئز دیں</b><div class="en" style="font-size:20px;font-weight:700">Attempt Quiz</div></button>
+<button class="sc math" id="hs"><div class="big">📚</div><b>سمارٹ سلیبس دیکھیں</b><div class="en" style="font-size:20px;font-weight:700">View Smart Syllabus</div></button>
+</div>
+</div>
+<div id="s4" class="hide sy">
+<div class="hero"><h1>سمارٹ سلیبس</h1><div class="en" style="font-size:19px;font-weight:700">Smart Syllabus / ALP 2026-27</div><small class="en">BISE Annual Exam 2027 · Grade 10</small><div class="en" style="font-size:14px;opacity:.95;margin-top:2px">Teacher: Wajid Zubair, SST (Sci)</div></div>
+<div class="c">
+<button class="btn g en" id="bh4" style="margin-top:0">← Home / ہوم</button>
+<div id="syln" class="mu" style="text-align:center">مضمون منتخب کریں &nbsp;·&nbsp; <span class="en">Choose a subject</span></div>
+<div class="chips" id="sylg"></div>
+<div id="syld" class="hide"></div>
+</div>
+</div>
+
+<div id="s0" class="hide">
+<div class="hero">
+<svg class="deco" viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="3"><circle cx="60" cy="60" r="8" fill="#fff"/><ellipse cx="60" cy="60" rx="50" ry="18"/><ellipse cx="60" cy="60" rx="50" ry="18" transform="rotate(60 60 60)"/><ellipse cx="60" cy="60" rx="50" ry="18" transform="rotate(120 60 60)"/></svg>
+<h1>دسویں جماعت آن لائن کوئز</h1>
+<div class="en" style="font-size:19px;font-weight:700">Class 10 Online Quiz</div>
+<small class="en">Government Ordinance Public High School</small>
+<div class="en" style="font-size:14px;opacity:.95;margin-top:2px">Teacher: Wajid Zubair, SST (Sci)</div>
+</div>
+<button class="btn g en" id="bh0" style="margin:0 0 10px">← Home / ہوم</button>
+<div class="mu" style="text-align:center">اپنا مضمون منتخب کریں &nbsp;·&nbsp; <span class="en">Choose your subject</span></div>
+<button class="sc phy" id="bp" style="margin-top:10px">
+<svg class="deco" viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="3" style="width:170px;height:170px;opacity:.25"><circle cx="60" cy="60" r="8" fill="#fff"/><ellipse cx="60" cy="60" rx="50" ry="18"/><ellipse cx="60" cy="60" rx="50" ry="18" transform="rotate(60 60 60)"/><ellipse cx="60" cy="60" rx="50" ry="18" transform="rotate(120 60 60)"/></svg>
+<div class="big">⚛️</div><b>فزکس</b><div class="en" style="font-size:20px;font-weight:700">Physics</div><span class="pill" id="cp"></span>
+</button>
+<button class="sc math" id="bm">
+<svg class="deco" viewBox="0 0 120 120" fill="#fff" style="width:170px;height:170px;opacity:.25"><text x="6" y="48" font-size="44" font-family="serif">π</text><text x="58" y="42" font-size="40" font-family="serif">∑</text><text x="14" y="104" font-size="44" font-family="serif">√</text><text x="66" y="100" font-size="44" font-family="serif">∞</text></svg>
+<div class="big">➗</div><b>ریاضی</b><div class="en" style="font-size:20px;font-weight:700">Mathematics <small>(English)</small></div><span class="pill" id="cm"></span>
+</button>
+<button class="sc gsc" id="bg"><div class="big">🔬</div><b>جنرل سائنس</b><div class="en" style="font-size:20px;font-weight:700">General Science</div><span class="pill" id="cg"></span></button>
+<a class="sc chemistry" href="Chemistry%20Quiz.html" style="display:flex"><div class="big">🧪</div><b>کیمسٹری</b><div class="en" style="font-size:20px;font-weight:700">Chemistry</div><span class="pill">96 MCQs · 4 Sets</span></a>
+</div>
+
+<div id="s1" class="hide">
+<div class="hero">
+<svg class="deco" viewBox="0 0 120 120" fill="#fff" id="dc"></svg>
+<button class="back en" id="bk">← Change subject / مضمون تبدیل کریں</button>
+<h1 id="h1"></h1><div class="en" style="font-size:19px;font-weight:700" id="h2"></div>
+</div>
+<div class="c">
+<div class="in2"><input class="in" id="nm" placeholder="اپنا نام لکھیں / Enter your name" autocomplete="name">
+<select class="in" id="cl"><option value="">جماعت / Class</option><option>10th A</option><option>10th B</option></select></div>
+<div id="lgw"><div class="lab">زبان / Language</div><div class="chips lg" id="lg"></div></div>
+<div class="lab" id="ulab">یونٹس / Units</div><div class="chips" id="chips"></div>
+<button class="btn g" id="all">تمام یونٹس منتخب کریں / Select all units</button>
+<p class="mu" id="urln">ایک یونٹ میں اس کے تمام سوالات آئیں گے؛ ایک سے زیادہ یونٹس میں زیادہ سے زیادہ 12 سوالات۔</p>
+<div class="en mu" dir="ltr" style="margin:10px 0 4px"><b>Instructions</b>
+<ol style="margin:4px 0;padding-left:22px">
+<li>Enter your name and select your class.</li>
+<li id="insl">Choose your language: Urdu, English, or Both.</li>
+<li id="insn">Select one or more units. One unit gives you all of its questions; two or more units give you 12 random questions.</li>
+<li>Tap an answer. It turns green if correct and red if wrong, and the correct answer is shown. Then tap Next.</li>
+<li>At the end you see your score and the questions you got wrong. Your result is saved for your teacher.</li>
+<li>Tap Retake to try again. Questions and options are shuffled every time.</li>
+</ol></div>
+<button class="btn" id="go" disabled>کوئز شروع کریں / Start Quiz 🚀</button>
+</div>
+</div>
+
+<div id="sR" class="hide">
+<div class="bar2"><button class="mini g" id="rh">← Home</button><button class="mini hide" id="so">Sign out</button></div>
+<h2>Quiz Results (Admin)</h2>
+<div class="c" id="lgn"><div class="r"><input id="em" type="email" placeholder="Admin email" autocomplete="username"><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><button id="si">Sign in</button></div><div id="er" class="mu"></div></div>
+<div id="mn" class="hide">
+<div class="c"><div class="r">
+<select id="fj"><option value="">All subjects</option><option value="physics">Physics</option><option value="math">Mathematics</option><option value="gsc">General Science</option></select>
+<select id="fc"><option value="">All classes</option><option>10th A</option><option>10th B</option><option>10th C</option><option>10th D</option></select>
+<input id="fs" placeholder="Search name">
+<select id="vw"><option value="all">All attempts</option><option value="stu">Per student (best &amp; average)</option></select>
+<button id="csv">Download CSV</button></div>
+<div id="sm" class="mu"></div></div>
+<div class="c t"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+</div>
+</div>
+<div id="s2" class="c hide"></div>
+<div id="s3" class="hide"></div>
+<div class="en mu" style="text-align:center;font-size:13px;margin:6px 0 18px;line-height:1.6">Prepared by <b>Wajid Zubair, SST (Sci)</b><br>Government Ordinance Public High School, Kala Jhelum</div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+(function(){function bar(t){var c=document.getElementById('errbox');if(!c){c=document.createElement('div');c.id='errbox';c.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99999;direction:ltr';(document.body||document.documentElement).appendChild(c)}var d=document.createElement('div');d.style.cssText='background:#b91c1c;color:#fff;padding:6px 8px;font:13px/1.5 sans-serif;text-align:center;border-bottom:1px solid #fff5';d.textContent=t;c.appendChild(d)}
+window.addEventListener('error',function(e){if(e.target&&e.target.tagName==='SCRIPT'){bar('File not found on the server: '+(e.target.getAttribute('src')||'').split('/').pop()+' – upload it to the same folder as index.html')}else{bar('Error: '+e.message)}},true)})();
+</script>
+<script src="physics.js"></script>
+<script src="math.js"></script>
+<script src="math_ur.js"></script>
+<script src="gsc.js"></script>
+<script>
+// Physics: [unit, urdu q, ur a-d, correctIndex, english q, en a-d]
+
+// Mathematics (English): [unit, question, a, b, c, d, correctIndex]
+
+// ===== Firebase config: paste your project's web-app config here =====
+const FIREBASE_CONFIG={apiKey:"AIzaSyAKDZjFNBMg9RkWH44EZmQgdQqHRx52P3A",authDomain:"quiz-2343d.firebaseapp.com",projectId:"quiz-2343d"};
+let db=null;
+try{if(FIREBASE_CONFIG.apiKey!=="YOUR_API_KEY"){firebase.initializeApp(FIREBASE_CONFIG);db=firebase.firestore()}}catch(e){console.error(e)}
+const $=id=>document.getElementById(id);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const MU={1:'Complex Numbers',2:'Quadratic Equations & Inequalities',3:'Matrices & Determinants',4:'Functions & Graphs',5:'Algebraic Fractions',6:'Vectors in Plane',7:'Trigonometry',8:'Chords & Arcs of a Circle',9:'Tangent & Angles of a Circle',10:'Practical Geometry of Circles',11:'Information Handling',12:'Probability'};
+const PU={10:'Thermal Physics',11:'Transfer of Thermal Energy',12:'Waves',13:'Sound',14:'Light',15:'Electrostatics',16:'Electricity',17:'Electromagnetism',18:'EM Induction & EM Waves',19:'Electronics',20:'Atomic & Nuclear Physics',21:'Space & Environment'};
+const IC={gsc:{1:'🔬'},phy:{10:'🌡️',11:'🔥',12:'🌊',13:'🔊',14:'🔍',15:'⚡',16:'🔌',17:'🧲',18:'🔄',19:'💡',20:'☢️',21:'🌍'},math:{1:'ℂ',2:'x²',3:'🔢',4:'📈',5:'➗',6:'➡️',7:'📐',8:'🔺',9:'⭕',10:'📏',11:'📊',12:'🎲'}};
+const UL=['الف','ب','ج','د'],EL=['A','B','C','D'];
+let subj='phy',sel=new Set(),userLang='both',lang='both',Q=[],i=0,score=0,wrong=[],done=false;
+const isM=()=>subj==='math',isG=()=>subj==='gsc',rows=()=>isM()?DM:isG()?DG:D,ic=u=>IC[subj][u],tn=u=>isG()?'General Science':(isM()?MU:PU)[u];
+function plain(m){const G={alpha:'α',beta:'β',gamma:'γ',theta:'θ',lambda:'λ',Delta:'Δ'};return m.replace(/\\mathrm\{([^}]*)\}|\\text\{([^}]*)\}/g,'$1$2').replace(/\^\{?\\circ\}?/g,'°').replace(/\\circ/g,'°').replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g,(x,p,q)=>(p.length>1?'('+p+')':p)+'/'+(q.length>1?'('+q+')':q)).replace(/\\sqrt\{([^{}]*)\}/g,'√($1)').replace(/\\(alpha|beta|gamma|theta|lambda|Delta)/g,(x,k)=>G[k]).replace(/\\times/g,'×').replace(/\\div/g,'÷').replace(/\\pm/g,'±').replace(/\\cdot/g,'·').replace(/\\neq/g,'≠').replace(/\\rightarrow/g,'→').replace(/\\[, ]/g,' ').replace(/\^\{-1\}/g,'⁻¹').replace(/\^\{?2\}?/g,'²').replace(/\^\{?3\}?/g,'³').replace(/\\(sin|cos|tan|cot|csc|sec)/g,'$1').replace(/[{}]/g,'')}
+function put(el,t){t.split(/(\$[^$]+\$)/).forEach(p=>{if(!p)return;if(p[0]==='$'&&p.length>2){const m=p.slice(1,-1);if(window.katex){const x=document.createElement('span');x.className='mx';try{katex.render(m,x,{throwOnError:false})}catch(e){x.textContent=plain(m)}el.appendChild(x)}else el.appendChild(document.createTextNode(plain(m)))}else el.appendChild(document.createTextNode(p))})}
+function fill(el,u,e,pre){
+  el.textContent='';
+
+  // Show Urdu text in Urdu and Both modes
+  if(lang!=='en' && u){
+    const d=document.createElement('div');
+    d.dir='rtl';
+    put(d,(pre?pre[0]:'')+u);
+    el.appendChild(d);
+  }
+
+  // Show English text in English and Both modes.
+  // Avoid repeating text when an Urdu translation is unavailable.
+  if(lang!=='ur' && e && !(lang==='both' && u===e)){
+    const d=document.createElement('div');
+    d.dir='ltr';
+    d.className='en';
+    put(d,(pre?pre[1]:'')+e);
+    el.appendChild(d);
+  }
+}
+function screen(id){['s00','s0','s1','s2','s3','s4','sR'].forEach(x=>$(x).classList.toggle('hide',x!==id));window.scrollTo(0,0)}
+$('cp').textContent=D.length+' MCQs · 12 units';$('cm').textContent=DM.length+' MCQs · 12 units';
+$('cg').textContent=DG.length+' MCQs · 15 per quiz';$('bg').onclick=()=>pick('gsc');$('bp').onclick=()=>pick('phy');$('bm').onclick=()=>pick('math');$('bk').onclick=()=>screen('s0');
+function pick(s){
+  subj=s;sel=isG()?new Set([1]):new Set();document.body.className='t-'+s;
+ $('lgw').classList.toggle('hide',isG());$('urln').classList.toggle('hide',isM()||isG());$('insl').classList.toggle('hide',isG());$('insn').textContent=isG()?'You get 15 random questions from the General Science question bank (in Urdu). Questions and options are shuffled every time.':'Select one or more units. One unit gives you all of its questions; two or more units give you '+(isM()?15:12)+' random questions.';
+  $('h1').textContent=isG()?'جنرل سائنس کوئز':isM()?'ریاضی کوئز':'فزکس کوئز';$('h2').textContent=isG()?'General Science Quiz':isM()?'Mathematics Quiz (Urdu / English)':'Physics Quiz';
+  $('dc').innerHTML=isG()?'<text x="22" y="92" font-size="80">🔬</text>':isM()?'<text x="6" y="48" font-size="44" font-family="serif">π</text><text x="58" y="42" font-size="40" font-family="serif">∑</text><text x="14" y="104" font-size="44" font-family="serif">√</text><text x="66" y="100" font-size="44" font-family="serif">∞</text>':'<g fill="none" stroke="#fff" stroke-width="3"><circle cx="60" cy="60" r="8" fill="#fff"/><ellipse cx="60" cy="60" rx="50" ry="18"/><ellipse cx="60" cy="60" rx="50" ry="18" transform="rotate(60 60 60)"/><ellipse cx="60" cy="60" rx="50" ry="18" transform="rotate(120 60 60)"/></g>';
+  $('cl').innerHTML='<option value="">جماعت / Class</option>'+(isG()||isM()?['10th A','10th B','10th C','10th D']:['10th A','10th B']).map(x=>'<option>'+x+'</option>').join('');['ulab','chips','all'].forEach(x=>$(x).classList.toggle('hide',isG()));langs();chips();screen('s1');
+}
+function langs(){$('lg').innerHTML='';[['ur','اردو'],['en','English'],['both','دونوں / Both']].forEach(([k,t])=>{const b=document.createElement('button');b.className='chip'+(userLang===k?' on':'');b.textContent=t;b.onclick=()=>{userLang=k;langs()};$('lg').appendChild(b)})}
+function chips(){
+  const us=[...new Set(rows().map(r=>r[0]))];$('chips').className='chips'+(isM()?' two':'');$('chips').innerHTML='';
+  us.forEach(u=>{const b=document.createElement('button');b.className='chip'+(sel.has(u)?' on':'');b.innerHTML='<span class="e"></span><span></span><small></small>';
+    b.children[0].textContent=ic(u);b.children[1].textContent=(isM()?'Unit ':'یونٹ ')+u;b.children[2].textContent=tn(u);
+    b.onclick=()=>{sel.has(u)?sel.delete(u):sel.add(u);chips()};$('chips').appendChild(b)});
+  chk();
+}
+function chk(){$('go').disabled=!(sel.size&&$('nm').value.trim()&&$('cl').value)}
+$('nm').oninput=chk;$('cl').onchange=chk;
+$('all').onclick=()=>{const n=[...new Set(rows().map(r=>r[0]))].length;sel=sel.size==n?new Set():new Set(rows().map(r=>r[0]));chips()};
+$('go').onclick=start;
+function norm(r){
+
+  // General Science
+  if(isG()){
+    return {
+      unit:1,
+      u:r[1],
+      e:'',
+      o:[0,1,2,3].map(k=>({
+        u:r[2+k],
+        e:'',
+        c:k==r[6]
+      }))
+    };
+  }
+
+  // Mathematics: connect math.js with math_ur.js
+  if(isM()){
+
+    const idx=DM.indexOf(r);
+    const ur=DMU[idx] || [];
+
+    const urQuestion=ur[0] || r[1];
+    const urOptions=ur[1];
+
+    return {
+      unit:r[0],
+      u:urQuestion,
+      e:r[1],
+
+      o:[0,1,2,3].map(k=>({
+
+        // Use Urdu translation where available.
+        // Otherwise retain the original mathematical/English text.
+        u:Array.isArray(urOptions) && urOptions[k]
+          ? urOptions[k]
+          : r[2+k],
+
+        e:r[2+k],
+
+        c:k==r[6]
+      }))
+    };
+  }
+
+  // Physics
+  return {
+    unit:r[0],
+    u:r[1],
+    e:r[7],
+
+    o:[0,1,2,3].map(k=>({
+      u:r[2+k],
+      e:r[8+k],
+      c:k==r[6]
+    }))
+  };
+}
+function start(){
+  lang=isG()?'ur':userLang;
+  let pool=shuf(rows().filter(q=>sel.has(q[0])));
+  if(isG())pool=pool.slice(0,15);else if(sel.size>1)pool=pool.slice(0,isM()?15:12);
+  Q=pool.map(r=>{const q=norm(r);q.o=shuf(q.o);return q});
+  i=0;score=0;wrong=[];screen('s2');show();
+}
+function show(){
+  const q=Q[i];done=false;const e=ic(q.unit);
+  $('s2').innerHTML='<div class="wm"></div><div class="qtop"><div class="ico"></div><div class="tt"><b></b><small></small></div><div class="sco">⭐ '+score+'</div></div><div class="bar"><i style="width:'+(i/Q.length*100)+'%"></i></div><div class="qn">'+(lang==='ur'?'سوال ':'Question ')+(i+1)+' / '+Q.length+'</div><h2></h2><div id="os"></div><button class="btn hide" id="nx"></button>';
+  const s=$('s2');s.querySelector('.wm').textContent=e;s.querySelector('.ico').textContent=e;
+  s.querySelector('b').textContent=isG()?'جنرل سائنس':(isM()||lang==='en'?'Unit ':'یونٹ ')+q.unit;s.querySelector('small').textContent=tn(q.unit);
+  fill(s.querySelector('h2'),q.u,q.e);
+  q.o.forEach((o,k)=>{const b=document.createElement('button');b.className='opt';const g=document.createElement('span');g.className='bg';g.textContent=lang==='ur'?UL[k]:EL[k];const t=document.createElement('div');t.className='ot';fill(t,o.u,o.e);b.append(g,t);b.onclick=()=>pick2(k);$('os').appendChild(b)});
+}
+function pick2(k){
+  if(done)return;done=true;const q=Q[i],bs=$('os').children;
+  q.o.forEach((o,j)=>{if(o.c)bs[j].classList.add('ok')});
+  if(q.o[k].c)score++;else{bs[k].classList.add('no');wrong.push({q:q,mine:q.o[k],ans:q.o.find(o=>o.c)})}
+  const n=$('nx');n.classList.remove('hide');n.textContent=i+1<Q.length?(lang==='en'?'Next →':'اگلا سوال / Next →'):(lang==='en'?'See result 🎉':'نتیجہ دیکھیں / Result 🎉');
+  n.onclick=()=>{i++;i<Q.length?show():end()};
+}
+function confetti(){for(let k=0;k<32;k++){const s=document.createElement('span');s.className='cf';s.textContent=['🎉','⭐','✨','🎊','🌟'][k%5];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*1.2+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),4500)}}
+function end(){
+  screen('s3');const s=$('s3');
+  const p=Math.round(score/Q.length*100);
+  const m=p>=80?['🏆','شاباش! بہت خوب','Excellent work!']:p>=50?['👍','اچھی کوشش','Good job!']:['💪','مزید محنت کریں','Keep practising!'];
+  s.innerHTML='<div class="c"><div class="emo">'+m[0]+'</div><p class="big">'+score+' / '+Q.length+'</p><p class="msg">'+(isM()?'':m[1]+' · ')+'<span class="en">'+m[2]+' ('+p+'%)</span></p><button class="btn" id="rt">دوبارہ کوشش کریں (نئی ترتیب) / Retake 🔁</button><button class="btn g" id="cu">یونٹس تبدیل کریں / Change units</button><button class="btn g" id="hm">مضمون تبدیل کریں / Change subject</button></div><div class="c hide" id="rv"></div>';
+  if(p>=80)confetti();
+  const st=document.createElement('p');st.className='st';s.firstChild.appendChild(st);const tq=document.createElement('p');tq.className='en mu';tq.style.fontSize='13px';tq.textContent='Your teacher: Wajid Zubair, SST (Sci)';s.firstChild.appendChild(tq);
+  if(db){st.textContent='نتیجہ محفوظ ہو رہا ہے… / Saving…';
+    db.collection('physicsQuizResults').add({subject:isM()?'math':isG()?'gsc':'physics',name:$('nm').value.trim(),cls:$('cl').value,units:[...sel].sort((a,b)=>a-b),lang:lang,score:score,total:Q.length,pct:p,ts:firebase.firestore.FieldValue.serverTimestamp()})
+    .then(()=>st.textContent='✓ نتیجہ محفوظ ہو گیا / Result saved').catch(e=>{st.textContent='⚠ نتیجہ محفوظ نہیں ہو سکا / Not saved: '+(e.code||e.message)});}
+  else st.textContent='⚠ Firebase is not set up – result NOT saved';
+  $('rt').onclick=start;$('cu').onclick=()=>screen('s1');$('hm').onclick=()=>screen('s0');
+  if(wrong.length){const r=$('rv');r.classList.remove('hide');r.innerHTML='<h2>غلط جوابات / Wrong answers</h2>';wrong.forEach(w=>{const d=document.createElement('div');d.className='rv';const a=document.createElement('div'),b=document.createElement('div'),c=document.createElement('div');fill(a,w.q.u,w.q.e);b.className='bad';fill(b,w.mine.u,w.mine.e,['آپ کا جواب: ','Your answer: ']);c.className='good';fill(c,w.ans.u,w.ans.e,['درست جواب: ','Correct: ']);d.append(a,b,c);r.appendChild(d)})}
+}
+</script>
+<script>
+(function(){
+  var auth=null,data=[],view=[];
+  try{auth=firebase.auth()}catch(e){console.error(e)}
+  var SN={physics:'Physics',math:'Maths',gsc:'Gen. Science'};
+  $('rb').onclick=function(){screen('sR');if(auth&&auth.currentUser)load()};
+  $('rh').onclick=function(){screen('s00')};
+  $('si').onclick=function(){
+    $('er').textContent='';
+    if(!auth){$('er').textContent='Firebase Auth is not available.';return}
+    auth.signInWithEmailAndPassword($('em').value.trim(),$('pw').value).catch(function(e){$('er').textContent=e.message});
+  };
+  $('pw').onkeydown=function(e){if(e.key==='Enter')$('si').click()};
+  $('so').onclick=function(){if(auth)auth.signOut()};
+  if(auth)auth.onAuthStateChanged(function(u){
+    $('lgn').classList.toggle('hide',!!u);$('mn').classList.toggle('hide',!u);$('so').classList.toggle('hide',!u);
+    if(u){if(!$('sR').classList.contains('hide'))load()}else{data=[];$('pw').value=''}
+  });
+  async function load(){
+    if(!db){$('sm').textContent='Firebase is not set up.';return}
+    var q;
+    try{q=await db.collection('physicsQuizResults').orderBy('ts','desc').limit(2000).get()}
+    catch(e){$('sm').textContent='Could not load results: '+(e.code||'')+' '+e.message;return}
+    data=q.docs.map(function(d){var x=d.data();return{subject:SN[x.subject]||'Physics',name:x.name||'',cls:x.cls,units:(x.units||[]).join(', '),score:x.score,total:x.total,pct:x.pct,date:x.ts?x.ts.toDate():null}});
+    draw();
+    if(q.empty)$('sm').textContent='Connected to Firebase, but no results have been saved yet.';
+  }
+  ['fj','fc','fs','vw'].forEach(function(i){$(i).oninput=draw});
+  function draw(){
+    var c=$('fc').value,f=$('fs').value.toLowerCase(),j=$('fj').value;
+    var r=data.filter(function(x){return(!j||x.subject===SN[j])&&(!c||x.cls===c)&&(!f||x.name.toLowerCase().includes(f))});
+    if($('vw').value==='stu'){
+      var m={};r.forEach(function(x){var k=x.subject+'|'+x.cls+'|'+x.name.toLowerCase();(m[k]=m[k]||{name:x.name,subject:x.subject,cls:x.cls,p:[],last:x.date}).p.push(x.pct)});
+      view=Object.values(m).map(function(s){return[s.name,s.subject,s.cls,s.p.length,Math.max.apply(null,s.p)+'%',Math.round(s.p.reduce(function(a,b){return a+b},0)/s.p.length)+'%',s.last?s.last.toLocaleString():'']});
+      $('th').innerHTML='<tr><th>Name</th><th>Subject</th><th>Class</th><th>Attempts</th><th>Best</th><th>Average</th><th>Last attempt</th></tr>';
+    }else{
+      view=r.map(function(x){return[x.name,x.subject,x.cls,x.units,x.score+' / '+x.total,x.pct+'%',x.date?x.date.toLocaleString():'']});
+      $('th').innerHTML='<tr><th>Name</th><th>Subject</th><th>Class</th><th>Units</th><th>Score</th><th>%</th><th>Date</th></tr>';
+    }
+    $('tb').innerHTML='';
+    view.forEach(function(v){var t=document.createElement('tr');v.forEach(function(c){var d=document.createElement('td');d.textContent=c;t.appendChild(d)});$('tb').appendChild(t)});
+    $('sm').textContent=view.length+' rows';
+  }
+  $('csv').onclick=function(){
+    var h=[].slice.call($('th').querySelectorAll('th')).map(function(e){return e.textContent});
+    var t=[h].concat(view).map(function(r){return r.map(function(c){return'"'+String(c).replace(/"/g,'""')+'"'}).join(',')}).join('\n');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download='quiz_results.csv';a.click();
+  };
+})();
+</script>
+<script src="syllabus.js"></script>
+</body>
+</html>
