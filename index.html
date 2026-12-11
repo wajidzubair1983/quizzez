@@ -29,6 +29,7 @@ h2{font-size:21px;margin:6px 0 10px}
 .sc.phy{background:#4f46e5}.sc.math{background:#c2410c}
 body.t-gsc{--a:#10b981;--b:#0ea5e9;--s:#047857}.sc.gsc{background:#047857}
 .sc.chemistry{background:#0f766e;text-decoration:none}
+body.t-chem{--a:#7c3aed;--b:#db2777;--s:#6d28d9}.sc.chem{background:#6d28d9}
 .sc .big{font-size:54px;line-height:1.3}.sc b{font-size:28px;display:block;line-height:1.8;text-align:center}.sc .en{opacity:.95;text-align:center}
 .pill{direction:ltr;unicode-bidi:isolate;display:inline-block;margin-top:8px;background:rgba(255,255,255,.25);border-radius:999px;padding:0 14px;font-size:15px;line-height:30px;font-family:'Poppins',sans-serif}
 .in{width:100%;padding:8px 14px;margin:6px 0;border:2px solid var(--bd);border-radius:14px;background:transparent;color:var(--tx);font:inherit}
@@ -135,7 +136,7 @@ body.t-gsc{--a:#10b981;--b:#0ea5e9;--s:#047857}.sc.gsc{background:#047857}
 <div class="big">➗</div><b>ریاضی</b><div class="en" style="font-size:20px;font-weight:700">Mathematics <small>(English)</small></div><span class="pill" id="cm"></span>
 </button>
 <button class="sc gsc" id="bg"><div class="big">🔬</div><b>جنرل سائنس</b><div class="en" style="font-size:20px;font-weight:700">General Science</div><span class="pill" id="cg"></span></button>
-<a class="sc chemistry" href="Chemistry%20Quiz.html" style="display:flex"><div class="big">🧪</div><b>کیمسٹری</b><div class="en" style="font-size:20px;font-weight:700">Chemistry</div><span class="pill">96 MCQs · 4 Sets</span></a>
+<button class="sc chem" id="bch"><div class="big">⚗️</div><b>کیمسٹری</b><div class="en" style="font-size:20px;font-weight:700">Chemistry <small>(Urdu / English)</small></div><span class="pill" id="cc"></span></button>
 </div>
 
 <div id="s1" class="hide">
@@ -194,6 +195,7 @@ window.addEventListener('error',function(e){if(e.target&&e.target.tagName==='SCR
 <script src="math.js"></script>
 <script src="math_ur.js"></script>
 <script src="gsc.js"></script>
+<script src="chem.js"></script>
 <script>
 // Physics: [unit, urdu q, ur a-d, correctIndex, english q, en a-d]
 
@@ -207,10 +209,11 @@ const $=id=>document.getElementById(id);
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const MU={1:'Complex Numbers',2:'Quadratic Equations & Inequalities',3:'Matrices & Determinants',4:'Functions & Graphs',5:'Algebraic Fractions',6:'Vectors in Plane',7:'Trigonometry',8:'Chords & Arcs of a Circle',9:'Tangent & Angles of a Circle',10:'Practical Geometry of Circles',11:'Information Handling',12:'Probability'};
 const PU={10:'Thermal Physics',11:'Transfer of Thermal Energy',12:'Waves',13:'Sound',14:'Light',15:'Electrostatics',16:'Electricity',17:'Electromagnetism',18:'EM Induction & EM Waves',19:'Electronics',20:'Atomic & Nuclear Physics',21:'Space & Environment'};
-const IC={gsc:{1:'🔬'},phy:{10:'🌡️',11:'🔥',12:'🌊',13:'🔊',14:'🔍',15:'⚡',16:'🔌',17:'🧲',18:'🔄',19:'💡',20:'☢️',21:'🌍'},math:{1:'ℂ',2:'x²',3:'🔢',4:'📈',5:'➗',6:'➡️',7:'📐',8:'🔺',9:'⭕',10:'📏',11:'📊',12:'🎲'}};
+const CU={14:'States of Matter & Phase Changes',15:'Stoichiometry',16:'Electrochemistry',17:'Reaction Kinetics',18:'Salts',19:'Nitrogen & Sulphur',20:'Water',21:'Organic Chemistry',22:'Hydrocarbons',23:'Monohydroxy Alkanes & Alcohols',24:'Carboxylic Acids',25:'Biochemistry',26:'Polymers'};
+const IC={chem:{14:'🌡️',15:'⚖️',16:'🔋',17:'⏱️',18:'🧂',19:'🌫️',20:'💧',21:'🧬',22:'⛽',23:'🍷',24:'🍋',25:'🥩',26:'🧵'},gsc:{1:'🔬'},phy:{10:'🌡️',11:'🔥',12:'🌊',13:'🔊',14:'🔍',15:'⚡',16:'🔌',17:'🧲',18:'🔄',19:'💡',20:'☢️',21:'🌍'},math:{1:'ℂ',2:'x²',3:'🔢',4:'📈',5:'➗',6:'➡️',7:'📐',8:'🔺',9:'⭕',10:'📏',11:'📊',12:'🎲'}};
 const UL=['الف','ب','ج','د'],EL=['A','B','C','D'];
 let subj='phy',sel=new Set(),userLang='both',lang='both',Q=[],i=0,score=0,wrong=[],done=false;
-const isM=()=>subj==='math',isG=()=>subj==='gsc',rows=()=>isM()?DM:isG()?DG:D,ic=u=>IC[subj][u],tn=u=>isG()?'General Science':(isM()?MU:PU)[u];
+const isM=()=>subj==='math',isG=()=>subj==='gsc',isC=()=>subj==='chem',rows=()=>isM()?DM:isG()?DG:isC()?DC:D,ic=u=>IC[subj][u],tn=u=>isG()?'General Science':(isM()?MU:isC()?CU:PU)[u];
 function plain(m){const G={alpha:'α',beta:'β',gamma:'γ',theta:'θ',lambda:'λ',Delta:'Δ'};return m.replace(/\\mathrm\{([^}]*)\}|\\text\{([^}]*)\}/g,'$1$2').replace(/\^\{?\\circ\}?/g,'°').replace(/\\circ/g,'°').replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g,(x,p,q)=>(p.length>1?'('+p+')':p)+'/'+(q.length>1?'('+q+')':q)).replace(/\\sqrt\{([^{}]*)\}/g,'√($1)').replace(/\\(alpha|beta|gamma|theta|lambda|Delta)/g,(x,k)=>G[k]).replace(/\\times/g,'×').replace(/\\div/g,'÷').replace(/\\pm/g,'±').replace(/\\cdot/g,'·').replace(/\\neq/g,'≠').replace(/\\rightarrow/g,'→').replace(/\\[, ]/g,' ').replace(/\^\{-1\}/g,'⁻¹').replace(/\^\{?2\}?/g,'²').replace(/\^\{?3\}?/g,'³').replace(/\\(sin|cos|tan|cot|csc|sec)/g,'$1').replace(/[{}]/g,'')}
 function put(el,t){t.split(/(\$[^$]+\$)/).forEach(p=>{if(!p)return;if(p[0]==='$'&&p.length>2){const m=p.slice(1,-1);if(window.katex){const x=document.createElement('span');x.className='mx';try{katex.render(m,x,{throwOnError:false})}catch(e){x.textContent=plain(m)}el.appendChild(x)}else el.appendChild(document.createTextNode(plain(m)))}else el.appendChild(document.createTextNode(p))})}
 function fill(el,u,e,pre){
@@ -236,13 +239,13 @@ function fill(el,u,e,pre){
 }
 function screen(id){['s00','s0','s1','s2','s3','s4','sR'].forEach(x=>$(x).classList.toggle('hide',x!==id));window.scrollTo(0,0)}
 $('cp').textContent=D.length+' MCQs · 12 units';$('cm').textContent=DM.length+' MCQs · 12 units';
-$('cg').textContent=DG.length+' MCQs · 15 per quiz';$('bg').onclick=()=>pick('gsc');$('bp').onclick=()=>pick('phy');$('bm').onclick=()=>pick('math');$('bk').onclick=()=>screen('s0');
+$('cg').textContent=DG.length+' MCQs · 15 per quiz';$('bg').onclick=()=>pick('gsc');$('cc').textContent=DC.length+' MCQs · chapters 14–26';$('bch').onclick=()=>pick('chem');$('bp').onclick=()=>pick('phy');$('bm').onclick=()=>pick('math');$('bk').onclick=()=>screen('s0');
 function pick(s){
   subj=s;sel=isG()?new Set([1]):new Set();document.body.className='t-'+s;
  $('lgw').classList.toggle('hide',isG());$('urln').classList.toggle('hide',isM()||isG());$('insl').classList.toggle('hide',isG());$('insn').textContent=isG()?'You get 15 random questions from the General Science question bank (in Urdu). Questions and options are shuffled every time.':'Select one or more units. One unit gives you all of its questions; two or more units give you '+(isM()?15:12)+' random questions.';
-  $('h1').textContent=isG()?'جنرل سائنس کوئز':isM()?'ریاضی کوئز':'فزکس کوئز';$('h2').textContent=isG()?'General Science Quiz':isM()?'Mathematics Quiz (Urdu / English)':'Physics Quiz';
-  $('dc').innerHTML=isG()?'<text x="22" y="92" font-size="80">🔬</text>':isM()?'<text x="6" y="48" font-size="44" font-family="serif">π</text><text x="58" y="42" font-size="40" font-family="serif">∑</text><text x="14" y="104" font-size="44" font-family="serif">√</text><text x="66" y="100" font-size="44" font-family="serif">∞</text>':'<g fill="none" stroke="#fff" stroke-width="3"><circle cx="60" cy="60" r="8" fill="#fff"/><ellipse cx="60" cy="60" rx="50" ry="18"/><ellipse cx="60" cy="60" rx="50" ry="18" transform="rotate(60 60 60)"/><ellipse cx="60" cy="60" rx="50" ry="18" transform="rotate(120 60 60)"/></g>';
-  $('cl').innerHTML='<option value="">جماعت / Class</option>'+(isG()||isM()?['10th A','10th B','10th C','10th D']:['10th A','10th B']).map(x=>'<option>'+x+'</option>').join('');['ulab','chips','all'].forEach(x=>$(x).classList.toggle('hide',isG()));langs();chips();screen('s1');
+  $('h1').textContent=isC()?'کیمسٹری کوئز':isG()?'جنرل سائنس کوئز':isM()?'ریاضی کوئز':'فزکس کوئز';$('h2').textContent=isC()?'Chemistry Quiz (Urdu / English)':isG()?'General Science Quiz':isM()?'Mathematics Quiz (Urdu / English)':'Physics Quiz';
+  $('dc').innerHTML=isC()?'<text x="22" y="92" font-size="80">⚗️</text>':isG()?'<text x="22" y="92" font-size="80">🔬</text>':isM()?'<text x="6" y="48" font-size="44" font-family="serif">π</text><text x="58" y="42" font-size="40" font-family="serif">∑</text><text x="14" y="104" font-size="44" font-family="serif">√</text><text x="66" y="100" font-size="44" font-family="serif">∞</text>':'<g fill="none" stroke="#fff" stroke-width="3"><circle cx="60" cy="60" r="8" fill="#fff"/><ellipse cx="60" cy="60" rx="50" ry="18"/><ellipse cx="60" cy="60" rx="50" ry="18" transform="rotate(60 60 60)"/><ellipse cx="60" cy="60" rx="50" ry="18" transform="rotate(120 60 60)"/></g>';
+  $('cl').innerHTML='<option value="">جماعت / Class</option>'+(isG()||isM()||isC()?['10th A','10th B','10th C','10th D']:['10th A','10th B']).map(x=>'<option>'+x+'</option>').join('');['ulab','chips','all'].forEach(x=>$(x).classList.toggle('hide',isG()));langs();chips();screen('s1');
 }
 function langs(){$('lg').innerHTML='';[['ur','اردو'],['en','English'],['both','دونوں / Both']].forEach(([k,t])=>{const b=document.createElement('button');b.className='chip'+(userLang===k?' on':'');b.textContent=t;b.onclick=()=>{userLang=k;langs()};$('lg').appendChild(b)})}
 function chips(){
@@ -345,7 +348,7 @@ function end(){
   if(p>=80)confetti();
   const st=document.createElement('p');st.className='st';s.firstChild.appendChild(st);const tq=document.createElement('p');tq.className='en mu';tq.style.fontSize='13px';tq.textContent='Your teacher: Wajid Zubair, SST (Sci)';s.firstChild.appendChild(tq);
   if(db){st.textContent='نتیجہ محفوظ ہو رہا ہے… / Saving…';
-    db.collection('physicsQuizResults').add({subject:isM()?'math':isG()?'gsc':'physics',name:$('nm').value.trim(),cls:$('cl').value,units:[...sel].sort((a,b)=>a-b),lang:lang,score:score,total:Q.length,pct:p,ts:firebase.firestore.FieldValue.serverTimestamp()})
+    db.collection('physicsQuizResults').add({subject:isM()?'math':isG()?'gsc':isC()?'chem':'physics',name:$('nm').value.trim(),cls:$('cl').value,units:[...sel].sort((a,b)=>a-b),lang:lang,score:score,total:Q.length,pct:p,ts:firebase.firestore.FieldValue.serverTimestamp()})
     .then(()=>st.textContent='✓ نتیجہ محفوظ ہو گیا / Result saved').catch(e=>{st.textContent='⚠ نتیجہ محفوظ نہیں ہو سکا / Not saved: '+(e.code||e.message)});}
   else st.textContent='⚠ Firebase is not set up – result NOT saved';
   $('rt').onclick=start;$('cu').onclick=()=>screen('s1');$('hm').onclick=()=>screen('s0');
